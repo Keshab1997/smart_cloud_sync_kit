@@ -1,0 +1,24 @@
+name: smart_cloud_sync_kit
+description: >-
+  Offline-first cloud sync engine for Flutter with persistent outbox compaction,
+  last-write-wins HLC conflict resolution, delta pull cursors, exponential
+  backoff, and Material 3 EN/Bangla sync UI.
+version: 0.1.0
+repository: https://github.com/Keshab1997/smart_cloud_sync_kit
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+  flutter: '>=3.22.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.2.2
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
