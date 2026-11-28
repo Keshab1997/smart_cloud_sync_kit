@@ -43,9 +43,10 @@ await sync.enqueueDelete(collection: 'notes', recordId: 'note-2');
 
 // 3) Sync when online (e.g. on app resume / connectivity change):
 await sync.flushOutbox();                       // push queued writes
-final pulled = await sync.pullChanges(          // fetch remote changes
+final applied = await sync.pullChanges(         // fetch remote changes
   collection: 'notes',
-  applyRemote: (record) => db.apply(record),
+  onApplyRecord: (record) async => db.apply(record),
+  readLocalRecord: (id) => db.read(id),         // optional, for conflict checks
 );
 
 // 4) Show status in the UI:
